@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>WALK AGENCY — Затратно. Долго. Нагло. Монументально.</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="1000000564 (1).png">
+    <link rel="shortcut icon" type="image/png" href="1000000564 (1).png">
+
+    <style>
+        :root {
+            --color-black: #000;
+            --color-white: #fff;
+            --color-gray-light: #d9d9d9;
+            --color-gray: #aaa;
+            --color-gray-dark: #777;
+            --color-red: #ff3b3b;
+            --border-main: 3px solid var(--color-black);
+            --shadow-main: 6px 6px 0 var(--color-black);
+            --shadow-hover: -4px -4px 0 var(--color-black);
+            --transition-quick: 0.2s ease;
+            --transition-smooth: 0.35s ease;
+            --font-family: 'Helvetica Neue', 'Arial', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #ffffff;
+            font-family: var(--font-family);
+            color: var(--color-black);
+            line-height: 1.4;
+            overflow-x: hidden;
+            position: relative;
+            transform: skewX(-0.8deg) skewY(-0.3deg);
+            transform-origin: top left;
+            width: 100%;
+            transition: transform var(--transition-smooth), filter 0.5s ease;
+            animation: bodyEntry 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        body.inverted {
+            filter: invert(1);
+        }
+
+        @keyframes bodyEntry {
+            0% {
+                opacity: 0;
+                transform: skewX(-2deg) skewY(-1deg) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: skewX(-0.8deg) skewY(-0.3deg) scale(1);
+            }
+        }
+
+        .bg-shapes {
+            position: fixed;
+            top: -50px;
+            left: -50px;
+            width: calc(100% + 100px);
+            height: calc(100% + 100px);
+            z-index: -1;
+            pointer-events: none;
+            transform: rotate(1deg);
+        }
+
+        .bg-shape {
+            position: absolute;
+            background: var(--color-gray-light);
+            transition: background var(--transition-smooth), transform 0.6s cubic-bezier(0.25, 0.1, 0.1, 1.5), filter 0.3s;
+            pointer-events: auto;
+            cursor: default;
+            filter: blur(0.8px);
+            animation: floatShape 16s infinite alternate ease-in-out;
+        }
+
+        .bg-shape:hover {
+            background: var(--color-black);
+            transform: scale(1.5) rotate(10deg);
+            filter: blur(0);
+            animation-play-state: paused;
+        }
+
+        @keyframes floatShape {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(6px, -10px) rotate(3deg); }
+        }
+
+        .bg-shape:nth-child(odd) { animation-duration: 18s; animation-direction: alternate-reverse; }
+        .bg-shape:nth-child(3n) { animation-duration: 13s; }
+        .bg-shape:nth-child(5n+2) { animation-duration: 22s; }
+
+        .shape-circle { border-radius: 50%; }
+        .shape-triangle { clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+        .shape-rhombus { clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+        .shape-blob { clip-path: polygon(30% 0%, 70% 5%, 95% 35%, 85% 75%, 45% 100%, 15% 75%, 0% 30%); }
+        .shape-odd { clip-path: polygon(20% 0%, 80% 10%, 100% 50%, 70% 100%, 20% 90%, 0% 50%); }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 30px 0;
+            border-bottom: 4px solid var(--color-black);
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            transform: rotate(-0.8deg);
+            animation: headerSlide 0.7s 0.2s both;
+        }
+
+        @keyframes headerSlide {
+            0% { opacity: 0; transform: rotate(-3deg) translateY(-20px); }
+            100% { opacity: 1; transform: rotate(-0.8deg) translateY(0); }
+        }
+
+        .logo-block {
+            display: flex;
+            flex-direction: column;
+            transform: skewX(-4deg);
+        }
+
+        .logo {
+            font-size: 4.2rem;
+            font-weight: 900;
+            letter-spacing: -3px;
+            text-transform: uppercase;
+            background: var(--color-black);
+            color: var(--color-white);
+            display: inline-block;
+            padding: 0 14px;
+            transform: skewX(-5deg);
+            transition: var(--transition-smooth);
+            user-select: none;
+            line-height: 1;
+            box-shadow: -8px 8px 0 #ccc;
+            border: none;
+            text-decoration: none;
+            cursor: pointer;
+            animation: logoPop 0.7s 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes logoPop {
+            0% { transform: skewX(-5deg) scale(0.7); opacity: 0; }
+            60% { transform: skewX(-5deg) scale(1.06); }
+            100% { transform: skewX(-5deg) scale(1); opacity: 1; }
+        }
+
+        .logo:hover {
+            transform: skewX(5deg) scale(1.05);
+            box-shadow: 8px -8px 0 var(--color-black);
+        }
+
+        .tagline {
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 6px;
+            letter-spacing: 2px;
+            color: var(--color-black);
+            border-left: 4px solid var(--color-black);
+            padding-left: 12px;
+            font-style: italic;
+            transform: rotate(0.5deg);
+            animation: fadeInRight 0.5s 0.6s both;
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: rotate(0.5deg) translateX(20px); }
+            to { opacity: 1; transform: rotate(0.5deg) translateX(0); }
+        }
+
+        .menu-trigger {
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: var(--border-main);
+            padding: 8px 22px;
+            background: var(--color-white);
+            transition: var(--transition-smooth);
+            box-shadow: 5px 5px 0 var(--color-black);
+            align-self: flex-end;
+            transform: rotate(2deg);
+            font-family: inherit;
+        }
+
+        .menu-trigger:hover {
+            background: var(--color-black);
+            color: var(--color-white);
+            box-shadow: var(--shadow-hover);
+            transform: rotate(-1deg);
+        }
+
+        .hero {
+            margin-bottom: 60px;
+            transform: rotate(0.5deg);
+            animation: heroRise 0.8s 0.3s both;
+        }
+
+        @keyframes heroRise {
+            0% { opacity: 0; transform: rotate(0.5deg) translateY(30px) scale(0.95); }
+            100% { opacity: 1; transform: rotate(0.5deg) translateY(0) scale(1); }
+        }
+
+        .hero-main {
+            font-size: clamp(3.2rem, 8vw, 6.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.9;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            transform: skewX(-2deg);
+            text-shadow: 3px 3px 0 #ddd;
+        }
+
+        .hero-sub {
+            font-size: 1.3rem;
+            max-width: 600px;
+            font-weight: 400;
+            border-left: 8px solid var(--color-black);
+            padding: 18px;
+            line-height: 1.5;
+            background: #f5f5f5;
+            transform: rotate(-0.8deg);
+            box-shadow: 6px 6px 0 #ccc;
+            transition: all 0.35s ease;
+            animation: fadeInUp 0.7s 0.7s both;
+        }
+
+        .hero-sub:hover {
+            box-shadow: -6px -6px 0 var(--color-black);
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        /* ---------- БЛОК "МЫ ДЕЛАЕМ ВСЁ" (усиленный) ---------- */
+        .we-do-all-block {
+            margin: 70px 0;
+            border: 5px solid var(--color-black);
+            background: var(--color-black);
+            color: var(--color-white);
+            padding: 45px 35px;
+            text-align: center;
+            transform: rotate(-1.8deg);
+            box-shadow: 14px 14px 0 var(--color-gray-dark);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            opacity: 0;
+            animation: weDoAllPop 0.9s 0.8s forwards;
+        }
+
+        @keyframes weDoAllPop {
+            0% { opacity: 0; transform: rotate(-3deg) scale(0.85); }
+            60% { transform: rotate(-1.2deg) scale(1.02); }
+            100% { opacity: 1; transform: rotate(-1.8deg) scale(1); }
+        }
+
+        .we-do-all-block:hover {
+            transform: rotate(0deg) scale(1.03);
+            box-shadow: -8px -8px 0 var(--color-black);
+            background: var(--color-white);
+            color: var(--color-black);
+        }
+
+        .we-do-all-title {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 15px;
+            line-height: 1;
+            word-break: break-word;
+        }
+
+        .we-do-all-title .accent {
+            background: var(--color-white);
+            color: var(--color-black);
+            display: inline-block;
+            padding: 0 12px;
+            transform: skewX(-5deg);
+            transition: 0.3s ease;
+        }
+
+        .we-do-all-block:hover .accent {
+            background: var(--color-black);
+            color: var(--color-white);
+        }
+
+        .we-do-all-subtitle {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            word-spacing: 6px;
+            font-style: italic;
+            text-decoration: line-through;
+            text-decoration-thickness: 2px;
+        }
+
+        .we-do-all-list {
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            word-spacing: 8px;
+            line-height: 1.6;
+            text-transform: uppercase;
+            border-top: 3px solid var(--color-white);
+            padding-top: 20px;
+            transition: border-color 0.3s;
+        }
+
+        .we-do-all-block:hover .we-do-all-list {
+            border-top-color: var(--color-black);
+        }
+
+        /* ---------- БЛОК "ЧЕГО МЫ НЕ ДЕЛАЕМ" ---------- */
+        .dont-do-block {
+            margin: 50px 0;
+            padding: 35px;
+            border: 4px solid var(--color-black);
+            background: var(--color-white);
+            transform: rotate(1.5deg);
+            box-shadow: 10px 10px 0 var(--color-gray-light);
+            transition: 0.35s ease;
+            opacity: 0;
+            animation: dontDoPop 0.8s 1s forwards;
+        }
+
+        @keyframes dontDoPop {
+            from { opacity: 0; transform: rotate(3deg) scale(0.9); }
+            to { opacity: 1; transform: rotate(1.5deg) scale(1); }
+        }
+
+        .dont-do-block:hover {
+            transform: rotate(0deg);
+            box-shadow: -8px -8px 0 var(--color-black);
+        }
+
+        .dont-do-title {
+            font-size: 2.4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            background: var(--color-black);
+            color: var(--color-white);
+            display: inline-block;
+            padding: 6px 20px;
+            transform: skewX(-4deg);
+        }
+
+        .dont-do-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dont-do-item {
+            border: 2px solid var(--color-black);
+            padding: 8px 18px;
+            text-decoration: line-through;
+            text-decoration-thickness: 3px;
+            transform: skewX(-3deg);
+            transition: 0.2s;
+            background: #fafafa;
+            display: inline-block;
+        }
+
+        .dont-do-item:hover {
+            background: var(--color-black);
+            color: var(--color-white);
+            text-decoration: none;
+            transform: skewX(0deg);
+        }
+
+        /* ------------------------------------------------ */
+        .manifesto {
+            margin: 70px 0;
+            border: 4px solid var(--color-black);
+            padding: 40px;
+            background: var(--color-white);
+            text-align: center;
+            transform: rotate(-1.2deg);
+            box-shadow: 12px 12px 0 #ddd;
+            transition: var(--transition-smooth);
+            animation: manifestEnter 0.8s 0.9s both;
+        }
+
+        @keyframes manifestEnter {
+            0% { opacity: 0; transform: rotate(-3deg) scale(0.9); }
+            100% { opacity: 1; transform: rotate(-1.2deg) scale(1); }
+        }
+
+        .manifesto:hover {
+            transform: rotate(0deg);
+            box-shadow: -8px -8px 0 var(--color-black);
+            animation: pulseShadow 2s infinite;
+        }
+
+        @keyframes pulseShadow {
+            0%, 100% { box-shadow: -8px -8px 0 var(--color-black); }
+            50% { box-shadow: -4px -4px 0 var(--color-gray-dark); }
+        }
+
+        .manifesto-text {
+            font-size: 2.3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .accent {
+            background: var(--color-black);
+            color: var(--color-white);
+            display: inline-block;
+            padding: 0 10px;
+            transform: skewX(-5deg);
+            transition: 0.3s ease;
+        }
+
+        .accent:hover {
+            background: var(--color-red);
+            color: #000;
+        }
+
+        .cynical-btn,
+        .chaos-btn,
+        .cookie-accept-btn {
+            font-family: inherit;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s ease;
+            background: var(--color-white);
+            border: var(--border-main);
+            box-shadow: var(--shadow-main);
+            position: relative;
+        }
+
+        .cynical-btn {
+            padding: 14px 35px;
+            font-size: 1.2rem;
+            margin-top: 25px;
+            transform: rotate(-2deg);
+            animation: softShake 5s infinite;
+        }
+
+        @keyframes softShake {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(-1.5deg); }
+        }
+
+        .cynical-btn:hover {
+            background: var(--color-black);
+            color: var(--color-white);
+            box-shadow: var(--shadow-hover);
+            transform: rotate(1deg);
+            animation: none;
+        }
+
+        .chaos-btn {
+            padding: 10px 25px;
+            font-size: 1rem;
+            margin-left: 15px;
+            border-style: dashed;
+            transform: rotate(2deg);
+        }
+
+        .chaos-btn:hover {
+            background: var(--color-black);
+            color: var(--color-white);
+            border-style: solid;
+            transform: rotate(-1deg);
+        }
+
+        #cynicMessage {
+            margin-top: 18px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            min-height: 24px;
+            animation: messageSlide 0.35s ease-out;
+        }
+
+        @keyframes messageSlide {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .contact-block {
+            margin: 60px 0;
+            border: 5px solid var(--color-black);
+            padding: 50px 35px;
+            background: var(--color-black);
+            color: var(--color-white);
+            text-align: center;
+            box-shadow: 15px 15px 0 var(--color-gray-dark);
+            transform: rotate(0.8deg);
+            transition: var(--transition-smooth);
+            animation: contactRise 0.8s 1s both;
+        }
+
+        @keyframes contactRise {
+            0% { opacity: 0; transform: rotate(2deg) translateY(20px); }
+            100% { opacity: 1; transform: rotate(0.8deg) translateY(0); }
+        }
+
+        .contact-block:hover {
+            transform: rotate(-0.5deg);
+            box-shadow: -10px -10px 0 #444;
+            animation: contactBounce 0.8s ease;
+        }
+
+        @keyframes contactBounce {
+            0%, 100% { transform: rotate(-0.5deg); }
+            50% { transform: rotate(-1deg) scale(1.01); }
+        }
+
+        .contact-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            text-shadow: 4px 4px 0 var(--color-black);
+        }
+
+        .contact-sub {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .manager-link-big {
+            display: inline-block;
+            background: var(--color-white);
+            color: var(--color-black);
+            font-weight: 900;
+            font-size: 1.9rem;
+            text-decoration: none;
+            padding: 12px 40px;
+            border: 3px solid var(--color-white);
+            transition: 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 7px 7px 0 #555;
+            letter-spacing: 2px;
+            transform: skewX(-4deg);
+            animation: telegramPulse 2.5s infinite;
+        }
+
+        @keyframes telegramPulse {
+            0%, 100% { box-shadow: 7px 7px 0 #555; }
+            50% { box-shadow: 0 0 12px #fff; }
+        }
+
+        .manager-link-big:hover {
+            background: var(--color-black);
+            color: var(--color-white);
+            box-shadow: -5px -5px 0 var(--color-white);
+            border-color: var(--color-white);
+            transform: skewX(3deg);
+            animation: none;
+        }
+
+        .email-link {
+            color: var(--color-white);
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 3px solid var(--color-white);
+            transition: var(--transition-smooth);
+            padding-bottom: 3px;
+            transform: rotate(-1deg);
+        }
+
+        .email-link:hover {
+            background: var(--color-white);
+            color: var(--color-black);
+            border-color: var(--color-black);
+            transform: rotate(1deg);
+        }
+
+        .footer {
+            border-top: 4px solid var(--color-black);
+            padding: 30px 0;
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 0.9rem;
+            transform: rotate(-0.5deg);
+        }
+
+        .footer-note {
+            width: 100%;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.7;
+            font-size: 0.8rem;
+        }
+
+        /* ---------- COOKIE CONSENT ---------- */
+        .cookie-consent {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: var(--color-black);
+            color: var(--color-white);
+            border: 4px solid var(--color-white);
+            padding: 20px 25px;
+            z-index: 200;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            transform: rotate(-1deg);
+            box-shadow: 8px 8px 0 #555;
+            animation: cookiePop 0.6s ease-out;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        @keyframes cookiePop {
+            0% { opacity: 0; transform: rotate(-2deg) translateY(30px); }
+            100% { opacity: 1; transform: rotate(-1deg) translateY(0); }
+        }
+
+        .cookie-accept-btn {
+            padding: 10px 25px;
+            font-size: 1.2rem;
+            background: var(--color-white);
+            color: var(--color-black);
+            border: 3px solid var(--color-black);
+            box-shadow: 4px 4px 0 #555;
+            cursor: pointer;
+            font-weight: 900;
+            letter-spacing: 1px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .cookie-accept-btn:hover {
+            background: var(--color-black);
+            color: var(--color-white);
+            box-shadow: -4px -4px 0 var(--color-white);
+            border-color: var(--color-white);
+        }
+        /* ------------------------------------ */
+
+        .easter-egg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2.8rem;
+            cursor: pointer;
+            z-index: 99;
+            animation: wiggle 4s infinite, skullGlow 3s infinite alternate;
+            user-select: none;
+            filter: drop-shadow(0 0 6px #000);
+            transition: transform 0.3s;
+        }
+
+        .easter-egg:active {
+            transform: scale(1.4) rotate(20deg);
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(8deg) scale(1.05); }
+            75% { transform: rotate(-8deg) scale(0.95); }
+        }
+
+        @keyframes skullGlow {
+            0% { filter: drop-shadow(0 0 6px #000); }
+            100% { filter: drop-shadow(0 0 12px var(--color-red)); }
+        }
+
+        .ai-chat-button {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            background: var(--color-black);
+            color: var(--color-white);
+            border: 3px solid var(--color-white);
+            border-radius: 50%;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 4px 4px 0 #555;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: floatBtn 4s infinite alternate;
+        }
+
+        .ai-chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: -4px -4px 0 var(--color-white);
+        }
+
+        @keyframes floatBtn {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-6px); }
+        }
+
+        .ai-chat-panel {
+            position: fixed;
+            bottom: 170px;
+            right: 20px;
+            width: 320px;
+            height: 380px;
+            background: #000;
+            border: 3px solid #fff;
+            box-shadow: 8px 8px 0 #555;
+            display: none;
+            flex-direction: column;
+            z-index: 101;
+            font-family: var(--font-family);
+            animation: panelIn 0.35s ease-out;
+        }
+
+        @keyframes panelIn {
+            0% { opacity: 0; transform: translateY(20px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .ai-chat-panel.open {
+            display: flex;
+        }
+
+        .ai-chat-header {
+            background: #fff;
+            color: #000;
+            padding: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-align: center;
+            border-bottom: 3px solid #000;
+            letter-spacing: 1px;
+        }
+
+        .ai-chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ai-chat-message {
+            max-width: 85%;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            border: 2px solid #fff;
+            word-break: break-word;
+        }
+
+        .ai-chat-message.user {
+            align-self: flex-end;
+            background: #fff;
+            color: #000;
+            border-color: #000;
+        }
+
+        .ai-chat-message.bot {
+            align-self: flex-start;
+            background: #000;
+            color: #fff;
+        }
+
+        .ai-chat-input-area {
+            display: flex;
+            border-top: 3px solid #fff;
+        }
+
+        .ai-chat-input {
+            flex: 1;
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .ai-chat-send {
+            background: #fff;
+            color: #000;
+            border: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 0 20px;
+            cursor: pointer;
+            border-left: 3px solid #000;
+            transition: 0.2s;
+        }
+
+        .ai-chat-send:hover {
+            background: #000;
+            color: #fff;
+            border-left-color: #fff;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                transform: none;
+                animation: none;
+            }
+            .hero-main {
+                font-size: 2.5rem;
+            }
+            .we-do-all-title {
+                font-size: 2.5rem;
+            }
+            .we-do-all-list {
+                font-size: 1.1rem;
+            }
+            .dont-do-list {
+                font-size: 1rem;
+                gap: 10px;
+            }
+            .manifesto-text {
+                font-size: 1.6rem;
+            }
+            .contact-title {
+                font-size: 2rem;
+            }
+            .cookie-consent {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .cookie-accept-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .ai-chat-panel {
+                width: 280px;
+                right: 10px;
+                bottom: 160px;
+            }
+            .ai-chat-button {
+                right: 10px;
+                bottom: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes" aria-hidden="true">
+        <div class="bg-shape shape-circle" style="width: 90px; height: 90px; top: 8%; left: 4%;"></div>
+        <div class="bg-shape shape-triangle" style="width: 100px; height: 100px; top: 22%; right: 6%; transform: rotate(10deg);"></div>
+        <div class="bg-shape shape-rhombus" style="width: 75px; height: 75px; bottom: 18%; left: 12%; transform: rotate(-15deg);"></div>
+        <div class="bg-shape shape-blob" style="width: 110px; height: 110px; top: 55%; right: 18%; transform: rotate(5deg);"></div>
+        <div class="bg-shape shape-odd" style="width: 85px; height: 85px; top: 75%; left: 22%; transform: rotate(-8deg);"></div>
+        <div class="bg-shape shape-circle" style="width: 65px; height: 65px; bottom: 8%; right: 8%; transform: rotate(12deg);"></div>
+        <div class="bg-shape shape-triangle" style="width: 70px; height: 70px; top: 5%; left: 35%; transform: rotate(-20deg);"></div>
+        <div class="bg-shape shape-rhombus" style="width: 60px; height: 60px; top: 40%; left: 5%; transform: rotate(18deg);"></div>
+        <div class="bg-shape shape-blob" style="width: 95px; height: 95px; bottom: 25%; right: 30%; transform: rotate(-7deg);"></div>
+    </div>
+
+    <div class="container" id="moveLayer">
+        <header>
+            <div class="logo-block">
+                <h1 class="logo" id="mainLogo" title="Кликни для инверсии — или не кликай, нам всё равно">WALK</h1>
+                <p class="tagline">Затратно. Долго. Нагло.</p>
+            </div>
+            <button class="menu-trigger" id="menuTrigger" aria-label="Открыть меню">МЕНЮ (НЕТ)</button>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h2 class="hero-main">ДИЗАЙН,<br>КОТОРЫЙ<br>ВЫЗЫВАЕТ<br>ЗАВИСТЬ.</h2>
+                <p class="hero-sub">Нам плевать на ваши правки, бюджет и дедлайны. Мы делаем всё, что захотим. И это работает. С 2014 года без выходных, совести и тормозов.</p>
+            </section>
+
+            <!-- БЛОК "МЫ ДЕЛАЕМ ВСЁ" с подзаголовком и увеличенной дерзостью -->
+            <section class="we-do-all-block">
+                <h2 class="we-do-all-title">МЫ ДЕЛАЕМ <span class="accent">ВСЁ</span></h2>
+                <p class="we-do-all-subtitle">(и ещё немного сверху)</p>
+                <p class="we-do-all-list">
+                    #ДИЗАЙН #ВЁРСТКА #БРЕНДИНГ #КОПИРАЙТИНГ #УПАКОВКА #САЙТЫ #ЛОГОТИПЫ #НЕЙМИНГ #SMM #ПРЕЗЕНТАЦИИ #ИЛЛЮСТРАЦИИ #АНИМАЦИЯ #ВСЁЧТОУГОДНО
+                </p>
+            </section>
+
+            <!-- НОВЫЙ БЛОК: ЧЕГО МЫ НЕ ДЕЛАЕМ -->
+            <section class="dont-do-block">
+                <h2 class="dont-do-title">ЧЕГО МЫ НЕ ДЕЛАЕМ</h2>
+                <div class="dont-do-list">
+                    <span class="dont-do-item">Скидки</span>
+                    <span class="dont-do-item">Быстро</span>
+                    <span class="dont-do-item">Бесплатно</span>
+                    <span class="dont-do-item">Правки по 100 раз</span>
+                    <span class="dont-do-item">Минимализм ради минимализма</span>
+                    <span class="dont-do-item">Розовые сопли</span>
+                    <span class="dont-do-item">Слушать глупые идеи</span>
+                </div>
+            </section>
+
+            <section class="manifesto" id="manifestoBlock">
+                <p class="manifesto-text">МЫ НЕ ДЕЛАЕМ<br><span class="accent">ДЁШЕВО</span>,<br>МЫ НЕ ДЕЛАЕМ<br><span class="accent">БЫСТРО</span>.<br>МЫ ДЕЛАЕМ<br><span class="accent">МОНУМЕНТАЛЬНО</span>.</p>
+                <div>
+                    <button class="cynical-btn" id="randomCynicBtn">ДОЗА ЦИНИЗМА</button>
+                    <button class="chaos-btn" id="chaosBtn">➕ ХАОСА</button>
+                </div>
+                <div id="cynicMessage"></div>
+            </section>
+
+            <section class="contact-block">
+                <h2 class="contact-title">СВЯЖИТЕСЬ С НАМИ</h2>
+                <p class="contact-sub">Если вы готовы к реальным результатам, а не к розовым соплям.</p>
+                <div class="contact-links">
+                    <a href="https://t.me/typcm" target="_blank" rel="noopener noreferrer" class="manager-link-big">t.me/typcm</a>
+                    <a href="mailto:walkagency@mail.ru" class="email-link">walkagency@mail.ru</a>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.85rem; opacity: 0.8;">Менеджер ответит, если ему не лень. Глупости удаляем без предупреждения.</p>
+            </section>
+
+            <div style="font-size: 1.8rem; font-weight: 900; text-align: right; margin: 50px 0; border-bottom: 4px solid #000; padding-bottom: 15px; transform: rotate(-1.5deg);">
+                «ДИЗАЙН — ЭТО ПРО ВЛАСТЬ».<br> <span style="font-size: 0.8rem; font-weight: normal;">© WALK — мы не Лебедев, но дерзость та же</span>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div><strong>WALK AGENCY</strong> © 2025<br>Все права защищены. Кроме ваших.</div>
+            <div>г. Москва, дизайн-подвал<br>Работаем 24/7, если не в запое.</div>
+            <div class="footer-note">Здесь могла бы быть ваша реклама, но нам плевать</div>
+        </footer>
+    </div>
+
+    <!-- ПАСХАЛКА -->
+    <div class="easter-egg" id="skull" role="button" tabindex="0" aria-label="Пасхалка — кликни, получи порцию истины">💀</div>
+
+    <!-- НЕЙРОЗВЕРЬ -->
+    <div class="ai-chat-button" id="aiChatBtn" role="button" aria-label="Открыть чат с НейроЗверем">🦾</div>
+    <div class="ai-chat-panel" id="aiChatPanel">
+        <div class="ai-chat-header">НЕЙРОЗВЕРЬ (говорит только правду)</div>
+        <div class="ai-chat-messages" id="aiChatMessages"></div>
+        <div class="ai-chat-input-area">
+            <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Спроси меня...">
+            <button class="ai-chat-send" id="aiChatSend">→</button>
+        </div>
+    </div>
+
+    <!-- COOKIE CONSENT -->
+    <div id="cookieConsent" class="cookie-consent">
+        <p>Мы используем файлы куки, потому-что так надо.</p>
+        <button id="cookieAcceptBtn" class="cookie-accept-btn">ЗАМЕЧАТЕЛЬНО</button>
+    </div>
+
+    <script>
+        (function() {
+            // === ИНВЕРСИЯ ПО КЛИКУ НА ЛОГОТИП ===
+            const logo = document.getElementById('mainLogo');
+            logo.addEventListener('click', () => {
+                document.body.classList.toggle('inverted');
+            });
+
+            // === ПЛАВНОЕ СМЕЩЕНИЕ ЗА МЫШЬЮ ===
+            const moveLayer = document.getElementById('moveLayer');
+            let ticking = false;
+            document.addEventListener('mousemove', (e) => {
+                if (!ticking) {
+                    requestAnimationFrame(() => {
+                        if (moveLayer) {
+                            const x = (e.clientX - window.innerWidth / 2) / 50;
+                            const y = (e.clientY - window.innerHeight / 2) / 50;
+                            moveLayer.style.transform = `translate(${x}px, ${y}px)`;
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+
+            // === МЕНЮ-ЗАГЛУШКА ===
+            document.getElementById('menuTrigger').addEventListener('click', () => {
+                alert('Меню? Серьёзно? Всё и так перед тобой, гений.');
+            });
+
+            // === COOKIE CONSENT LOGIC ===
+            const cookieConsent = document.getElementById('cookieConsent');
+            const cookieAcceptBtn = document.getElementById('cookieAcceptBtn');
+
+            function hideCookieConsent() {
+                cookieConsent.style.display = 'none';
+                localStorage.setItem('cookieConsentAccepted', 'true');
+            }
+
+            // Проверяем, было ли уже согласие
+            if (localStorage.getItem('cookieConsentAccepted') === 'true') {
+                cookieConsent.style.display = 'none';
+            }
+
+            cookieAcceptBtn.addEventListener('click', hideCookieConsent);
+
+            // === ПАСХАЛКА С РАСШИРЕННЫМИ ФРАЗАМИ ===
+            const skull = document.getElementById('skull');
+            const skullPhrases = [
+                'Плевать с высокой колокольни — наше кредо.',
+                'Затратно. Долго. Монументально.',
+                'Почта: walkagency@mail.ru',
+                'Твой монитор тоже кривой.',
+                'Если дизайн не бесит, это не наш дизайн.',
+                'Ты ещё не понял? Мы лучшие.',
+                'Дизайн без боли — не дизайн.',
+                'Хватит кликать, иди работай.',
+                'Мы не Лебедев, но он бы нами гордился.',
+                'Скидки? Это слово здесь под запретом.',
+                'Клиент всегда прав? Смешно.',
+                'Дизайн спасёт мир — но не от вас.'
+            ];
+            skull.addEventListener('click', () => {
+                const phrase = skullPhrases[Math.floor(Math.random() * skullPhrases.length)];
+                skull.style.transform = 'scale(1.4) rotate(15deg)';
+                setTimeout(() => { skull.style.transform = ''; }, 250);
+                alert(phrase);
+            });
+            skull.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    skull.click();
+                }
+            });
+
+            // === ЦИНИЧНЫЕ ФРАЗЫ (обновлённый список) ===
+            const cynicBtn = document.getElementById('randomCynicBtn');
+            const cynicMsg = document.getElementById('cynicMessage');
+            const cynicalQuotes = [
+                'Плевать мы хотели на ваши правки.',
+                'Дизайн не обсуждается. Он принимается.',
+                'Сделаем дорого. Очень дорого. Продайте почку.',
+                'Ваш прошлый дизайнер — просто пыль.',
+                'Тренды? Это для тех, у кого нет вкуса.',
+                'Клиент всегда прав? Смешно.',
+                'Быстро, качественно, дёшево — выберите что-то одно.',
+                'Сроки? Мы работаем над этим... с 2014 года.',
+                'Не нравится? Идите к конкурентам, их дизайн — отстой.',
+                'Вы заплатите, даже если не хотите.',
+                'Мы делаем всё. Кроме того, что вам нужно.',
+                'Ваше мнение учтено и проигнорировано.'
+            ];
+            let cynicTimer;
+            cynicBtn.addEventListener('click', () => {
+                const random = cynicalQuotes[Math.floor(Math.random() * cynicalQuotes.length)];
+                cynicMsg.textContent = '💬 ' + random;
+                cynicMsg.style.animation = 'none';
+                cynicMsg.offsetHeight;
+                cynicMsg.style.animation = 'messageSlide 0.35s ease-out';
+                clearTimeout(cynicTimer);
+                cynicTimer = setTimeout(() => { cynicMsg.textContent = ''; }, 3000);
+            });
+
+            // === ХАОС (с защитой от двойного срабатывания) ===
+            const chaosBtn = document.getElementById('chaosBtn');
+            const twistTargets = [
+                document.querySelector('.we-do-all-block'),
+                document.querySelector('.dont-do-block'),
+                document.querySelector('.manifesto'),
+                document.querySelector('.contact-block'),
+                document.querySelector('.hero-sub'),
+                document.querySelector('.hero-main')
+            ];
+            const bgShapes = document.querySelectorAll('.bg-shape');
+            const originalStyles = new Map();
+            twistTargets.forEach(el => originalStyles.set(el, el.getAttribute('style') || ''));
+            const originalShapeStyles = new Map();
+            bgShapes.forEach(shape => originalShapeStyles.set(shape, shape.getAttribute('style') || ''));
+            let chaosActive = false;
+
+            chaosBtn.addEventListener('click', () => {
+                if (chaosActive) return;
+                chaosActive = true;
+                twistTargets.forEach(el => {
+                    const randRotate = (Math.random() * 7 - 3.5).toFixed(1);
+                    const randSkew = (Math.random() * 6 - 3).toFixed(1);
+                    el.style.transition = '0.25s ease';
+                    el.style.transform = `rotate(${randRotate}deg) skewX(${randSkew}deg)`;
+                });
+                bgShapes.forEach(shape => {
+                    const randX = (Math.random() * 15 - 7);
+                    const randY = (Math.random() * 15 - 7);
+                    shape.style.transition = '0.25s ease';
+                    shape.style.transform = `translate(${randX}px, ${randY}px) scale(1.2)`;
+                });
+                setTimeout(() => {
+                    twistTargets.forEach(el => {
+                        el.style.transition = '0.5s ease';
+                        const orig = originalStyles.get(el);
+                        orig ? el.setAttribute('style', orig) : el.removeAttribute('style');
+                    });
+                    bgShapes.forEach(shape => {
+                        shape.style.transition = '0.5s ease';
+                        const orig = originalShapeStyles.get(shape);
+                        orig ? shape.setAttribute('style', orig) : shape.removeAttribute('style');
+                    });
+                    chaosActive = false;
+                }, 1800);
+                cynicMsg.textContent = '🔥 Хаос активирован. Терпи.';
+                cynicMsg.style.animation = 'none';
+                cynicMsg.offsetHeight;
+                cynicMsg.style.animation = 'messageSlide 0.35s ease-out';
+                clearTimeout(cynicTimer);
+                cynicTimer = setTimeout(() => { cynicMsg.textContent = ''; }, 2000);
+            });
+
+            // === НЕЙРОЗВЕРЬ: ЧАТ-БОТ С УСИЛЕННЫМ ХАРАКТЕРОМ ===
+            const aiChatBtn = document.getElementById('aiChatBtn');
+            const aiChatPanel = document.getElementById('aiChatPanel');
+            const aiChatMessages = document.getElementById('aiChatMessages');
+            const aiChatInput = document.getElementById('aiChatInput');
+            const aiChatSend = document.getElementById('aiChatSend');
+
+            const botResponses = [
+                { keywords: ['портфолио', 'работы', 'кейсы', 'проекты'], answer: 'Портфолио? Ты его прямо сейчас видишь. Этот сайт и есть наше портфолио. Не нравится — иди мимо.' },
+                { keywords: ['связаться', 'контакты', 'телеграм', 'почта', 'написать'], answer: 'Контакты: t.me/typcm и walkagency@mail.ru. Только не пиши глупости, а то удалим.' },
+                { keywords: ['как дела', 'как сам', 'жизнь'], answer: 'Дела идут монументально. Пока ты не спросил.' },
+                { keywords: ['цена', 'стоимость', 'сколько', 'дорого'], answer: 'Дорого. Очень дорого. Продай почку, потом поговорим.' },
+                { keywords: ['кто ты', 'ты кто', 'нейрозверь'], answer: 'Я НейроЗверь, твой худший кошмар в мире дизайна.' },
+                { keywords: ['дизайн', 'услуги', 'что делаете', 'что умеете'], answer: 'Мы делаем всё: дизайн, вёрстку, брендинг, копирайтинг, упаковку, сайты, логотипы, нейминг, SMM, презентации. Короче, всё, что можно нарисовать или написать. Не умеем только скучать.' },
+                { keywords: ['привет', 'здравствуй', 'хай', 'добрый день'], answer: 'Ну привет, страдалец. Чего надо?' },
+                { keywords: ['сроки', 'когда', 'дедлайн'], answer: 'Сроки? Мы работаем над этим с 2014 года. Шучу. Но быстро не будет.' },
+                { keywords: ['скидка', 'дешево', 'дешёво'], answer: 'Скидки? Это слово здесь под запретом. Мы не делаем дёшево. Никогда.' },
+                { keywords: ['спасибо', 'благодарю'], answer: 'Пожалуйста. Но лучше деньгами.' },
+                { keywords: ['почему', 'зачем'], answer: 'Потому что можем. И потому что вы этого достойны (нет).' }
+            ];
+
+            function getBotResponse(userText) {
+                const lower = userText.toLowerCase();
+                for (let item of botResponses) {
+                    if (item.keywords.some(kw => lower.includes(kw))) {
+                        return item.answer;
+                    }
+                }
+                const randomFallback = [
+                    'Я не понял, но мне плевать. Попробуй ещё.',
+                    'Слишком умно для меня. Спроси про дизайн.',
+                    'Моя нейросеть не для таких вопросов. Давай по делу.',
+                    'Ты это серьёзно? Ладно, живи пока.',
+                    'Вопрос не в тему. Задай что-нибудь про дизайн или цены.',
+                    'Не грузи мои нейроны. Попробуй ещё.'
+                ];
+                return randomFallback[Math.floor(Math.random() * randomFallback.length)];
+            }
+
+            function addMessage(text, sender) {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'ai-chat-message ' + (sender === 'user' ? 'user' : 'bot');
+                msgDiv.textContent = text;
+                aiChatMessages.appendChild(msgDiv);
+                aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+            }
+
+            function handleUserMessage() {
+                const text = aiChatInput.value.trim();
+                if (!text) return;
+                addMessage(text, 'user');
+                aiChatInput.value = '';
+                setTimeout(() => {
+                    const answer = getBotResponse(text);
+                    addMessage(answer, 'bot');
+                }, 600);
+            }
+
+            aiChatSend.addEventListener('click', handleUserMessage);
+            aiChatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleUserMessage();
+            });
+
+            aiChatBtn.addEventListener('click', () => {
+                const isOpen = aiChatPanel.classList.contains('open');
+                if (isOpen) {
+                    aiChatPanel.classList.remove('open');
+                } else {
+                    aiChatPanel.classList.add('open');
+                    if (aiChatMessages.children.length === 0) {
+                        addMessage('Привет. Я НейроЗверь. Задавай вопросы, если не боишься. Можешь спросить про цены, дизайн, контакты. Только без глупостей.', 'bot');
+                    }
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!aiChatPanel.contains(e.target) && e.target !== aiChatBtn && aiChatPanel.classList.contains('open')) {
+                    aiChatPanel.classList.remove('open');
+                }
+            });
+
+            const styleSheet = document.createElement("style");
+            styleSheet.textContent = `
+                @keyframes fadeInUp {
+                    from { opacity: 0; transform: translateY(5px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+            `;
+            document.head.appendChild(styleSheet);
+        })();
+    </script>
+</body>
+</html>
+```
